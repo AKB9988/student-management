@@ -19,27 +19,26 @@ public class StudentService {
         return studentRepository.save(student);
     }
 
-    public Student getStudentById(Long id) {
+    public Student getStudentById(int id) {
         return studentRepository.findById(id)
-                .orElseThrow(()->new RuntimeException("Student not found"));
+                .orElseThrow(() -> new RuntimeException("Student not found"));
     }
 
     public List<Student> getStudents() {
         return studentRepository.findAll();
     }
 
-    public Student updateStudent(Long id, Student student) {
-        Student st=studentRepository.findById(id)
-                .orElseThrow(()->new RuntimeException("Student not found"));
+    public Student updateStudent(int id, Student student) {
+        Student st = studentRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Student not found"));
 
         st.setName(student.getName());
         st.setEmail(student.getEmail());
         return studentRepository.save(st);
-
     }
 
-    public void deleteStudent(Long id) {
-        if(!studentRepository.existsById(id))
+    public void deleteStudent(int id) {
+        if (!studentRepository.existsById(id))
             throw new RuntimeException("Student not found");
         studentRepository.deleteById(id);
     }
