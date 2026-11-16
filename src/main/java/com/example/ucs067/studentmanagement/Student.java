@@ -2,6 +2,9 @@ package com.example.ucs067.studentmanagement;
 
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Positive;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -11,9 +14,14 @@ import java.util.List;
 public class Student {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Positive(message = "Student ID must be a positive number")
     private int id;
+
+    @NotBlank(message = "Student name is required")
     private String name;
+
+    @NotBlank(message = "Student email is required")
+    @Email(message = "Please provide a valid email address")
     private String email;
 
     @OneToMany(mappedBy = "student", cascade = CascadeType.ALL, orphanRemoval = true)

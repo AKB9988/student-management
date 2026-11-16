@@ -5,6 +5,7 @@ import com.example.ucs067.studentmanagement.Student;
 import com.example.ucs067.studentmanagement.repository.CourseRepository;
 import com.example.ucs067.studentmanagement.repository.StudentRepository;
 import com.example.ucs067.studentmanagement.service.StudentService;
+import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
@@ -50,7 +51,7 @@ public class HelloController {
     }
 
     @PostMapping({"/students"})
-    public ResponseEntity<Student> addStudent(@RequestBody Student student) {
+    public ResponseEntity<Student> addStudent(@Valid @RequestBody Student student) {
         return ResponseEntity.ok(studentService.addStudent(student));
     }
 
@@ -65,7 +66,7 @@ public class HelloController {
     }
 
     @PutMapping({"/students/{id}"})
-    public ResponseEntity<Student> updateStudent(@PathVariable int id, @RequestBody Student student) {
+    public ResponseEntity<Student> updateStudent(@PathVariable int id, @Valid @RequestBody Student student) {
         return ResponseEntity.ok(studentService.updateStudent(id, student));
     }
 
